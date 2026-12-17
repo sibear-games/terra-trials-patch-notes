@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "version": "0.0.159",
+  "publishedAt": "2026-12-16T10:21:35Z",
+  "steamUrl": "https://store.steampowered.com/news/app/3510640/view/698784405808742561",
+  "localizations": {
+    "ru": {
+      "title": "Патчноут 0.0.159",
+      "body": "[p]Приветствуем, дорогие участники шоу![/p][p][b]Список изменений.[/b][/p][hr][/hr][p][b]Противники:[/b][/p][list][*][p]Исправлена ошибка, при которой босс Скалобой не видел игрока и действовал неадекватно.[/p][/*][/list][p][b]Интерфейс:[/b][/p][list][*][p]В окне исследования технологий кнопки перемещения по результатом поиска теперь неактивны при первом запуске сессии.[/p][/*][*][p]Исправлена ошибка, при которой выделение ячеек рюкзака оставалось при закрытии окна на ‘Esc’.[/p][/*][*][p]Исправлены замеченные ошибки и неточности в текстах.[/p][/*][/list][hr][/hr][p]Удачного вам выживания в шоу!\n[/p]"
+    },
+    "en": {
+      "title": "Patch Notes 0.0.159",
+      "body": "[p]Hello, contestants![/p][p][b]List of changes.[/b][/p][hr][/hr][p][b]Enemies:[/b][/p][list][*][p]Fixed a bug that prevented the Rockcrusher boss from detecting the player and caused it to behave erratically.[/p][/*][/list][p][b]Interface:[/b][/p][list][*][p]In the Technology window, the buttons for navigating search results are now disabled when a session first starts.[/p][/*][*][p]Fixed a bug that left backpack slots highlighted after closing the window with Esc.[/p][/*][*][p]Fixed several errors and inaccuracies in the game text.[/p][/*][/list][hr][/hr][p]Good luck surviving the show![/p]"
+    },
+    "fr": {
+      "title": "Notes de mise à jour 0.0.159",
+      "body": "[p]Bonjour à toutes et à tous, chers candidats de l’émission ![/p][p][b]Liste des changements.[/b][/p][hr][/hr][p][b]Ennemis:[/b][/p][list][*][p]Correction d’un bug qui empêchait le boss Brise-Roc de détecter le joueur et le faisait agir de manière erratique.[/p][/*][/list][p][b]Interface:[/b][/p][list][*][p]Dans la fenêtre Technologies, les boutons de navigation entre les résultats de recherche sont désormais désactivés au démarrage de la session.[/p][/*][*][p]Correction d’un bug qui laissait les cases du sac à dos en surbrillance après la fermeture de la fenêtre avec Échap.[/p][/*][*][p]Correction de plusieurs erreurs et imprécisions dans les textes du jeu.[/p][/*][/list][hr][/hr][p]Bonne chance pour survivre à l’émission ![/p]"
+    },
+    "de": {
+      "title": "Patchnotes 0.0.159",
+      "body": "[p]Hallo, liebe Teilnehmende der Show![/p][p][b]Liste der Änderungen.[/b][/p][hr][/hr][p][b]Gegner:[/b][/p][list][*][p]Ein Fehler wurde behoben, durch den der Boss Felsbrecher den Spieler nicht bemerkte und sich unberechenbar verhielt.[/p][/*][/list][p][b]Benutzeroberfläche:[/b][/p][list][*][p]Im Fenster „Technologien“ sind die Schaltflächen zum Wechseln zwischen Suchergebnissen jetzt zu Beginn der Sitzung deaktiviert.[/p][/*][*][p]Ein Fehler wurde behoben, durch den Rucksackplätze nach dem Schließen des Fensters mit Esc markiert blieben.[/p][/*][*][p]Mehrere Fehler und Ungenauigkeiten in den Spieltexten wurden korrigiert.[/p][/*][/list][hr][/hr][p]Viel Glück beim Überleben in der Show![/p]"
+    },
+    "es-ES": {
+      "title": "Notas del parche 0.0.159",
+      "body": "[p]¡Hola, concursantes![/p][p][b]Lista de cambios.[/b][/p][hr][/hr][p][b]Enemigos:[/b][/p][list][*][p]Se ha corregido un error por el que el jefe Rompepeñas no detectaba al jugador y se comportaba de forma errática.[/p][/*][/list][p][b]Interfaz:[/b][/p][list][*][p]En la ventana «Tecnologías», los botones para navegar por los resultados de búsqueda ahora están desactivados al inicio de la sesión.[/p][/*][*][p]Se ha corregido un error por el que las casillas de la mochila seguían resaltadas al cerrar la ventana con Esc.[/p][/*][*][p]Se han corregido varios errores e imprecisiones en los textos del juego.[/p][/*][/list][hr][/hr][p]¡Suerte para sobrevivir al programa![/p]"
+    },
+    "it": {
+      "title": "Note della patch 0.0.159",
+      "body": "[p]Ciao, concorrenti![/p][p][b]Elenco delle modifiche.[/b][/p][hr][/hr][p][b]Nemici:[/b][/p][list][*][p]Risolto un bug per cui il boss Spaccarocce non rilevava il giocatore e si comportava in modo anomalo.[/p][/*][/list][p][b]Interfaccia:[/b][/p][list][*][p]Nella finestra Tecnologie, i pulsanti per scorrere i risultati della ricerca ora sono disattivati all’avvio della sessione.[/p][/*][*][p]Risolto un bug per cui gli slot dello zaino rimanevano evidenziati dopo aver chiuso la finestra con Esc.[/p][/*][*][p]Corretti diversi errori e imprecisioni nei testi del gioco.[/p][/*][/list][hr][/hr][p]Buona fortuna a sopravvivere allo show![/p]"
+    },
+    "pt-PT": {
+      "title": "Notas da atualização 0.0.159",
+      "body": "[p]Olá, caros concorrentes do programa![/p][p][b]Lista de alterações.[/b][/p][hr][/hr][p][b]Inimigos:[/b][/p][list][*][p]Corrigido um erro que impedia o chefe Quebra-Rochas de detetar o jogador e o fazia comportar-se de forma errática.[/p][/*][/list][p][b]Interface:[/b][/p][list][*][p]Na janela «Tecnologias», os botões para percorrer os resultados da pesquisa estão agora desativados no início da sessão.[/p][/*][*][p]Corrigido um erro que deixava as ranhuras da mochila realçadas após fechar a janela com Esc.[/p][/*][*][p]Corrigidos vários erros e imprecisões nos textos do jogo.[/p][/*][/list][hr][/hr][/hr[p]Boa sorte a sobreviver no programa![/p]"
+    },
+    "pl": {
+      "title": "Lista zmian 0.0.159",
+      "body": "[p]Witajcie, uczestnicy programu![/p][p][b]Lista zmian.[/b][/p][hr][/hr][p][b]Przeciwnicy:[/b][/p][list][*][p]Naprawiono błąd, przez który boss Skałołam nie wykrywał gracza i zachowywał się nieprawidłowo.[/p][/*][/list][p][b]Interfejs:[/b][/p][list][*][p]W oknie „Technologie” przyciski do przechodzenia między wynikami wyszukiwania są teraz nieaktywne na początku sesji.[/p][/*][*][p]Naprawiono błąd, przez który pola plecaka pozostawały podświetlone po zamknięciu okna klawiszem Esc.[/p][/*][*][p]Poprawiono kilka błędów i nieścisłości w tekstach gry.[/p][/*][/list][hr][/hr][p]Powodzenia w walce o przetrwanie w programie![/p]"
+    },
+    "tr": {
+      "title": "0.0.159 Yama Notları",
+      "body": "[p]Merhaba, sevgili yarışmacılar![/p][p][b]Değişiklik listesi.[/b][/p][hr][/hr][p][b]Düşmanlar:[/b][/p][list][*][p]Kayakıran adlı bossun oyuncuyu fark etmemesine ve hatalı davranmasına neden olan bir hata düzeltildi.[/p][/*][/list][p][b]Arayüz:[/b][/p][list][*][p]Teknolojiler penceresindeki arama sonuçları arasında gezinme düğmeleri artık oturum başında devre dışı.[/p][/*][*][p]Pencere Esc ile kapatıldığında sırt çantası yuvalarının vurgulu kalmasına neden olan bir hata düzeltildi.[/p][/*][*][p]Oyun metinlerindeki çeşitli hatalar ve yanlışlıklar düzeltildi.[/p][/*][/list][hr][/hr][p]Şovda hayatta kalma mücadelenizde bol şans![/p]"
+    },
+    "ja": {
+      "title": "パッチノート 0.0.159",
+      "body": "[p]ショーに参加する皆さん、こんにちは！[/p][p][b]変更点一覧。[/b][/p][hr][/hr][p][b]敵:[/b][/p][list][*][p]ボス「イワクダキ」がプレイヤーを認識せず、正常に行動しない不具合を修正しました。[/p][/*][/list][p][b]インターフェース:[/b][/p][list][*][p]セッション開始時、「技術」ウィンドウで検索結果を切り替えるボタンが無効になりました。[/p][/*][*][p]Escキーでウィンドウを閉じた際に、バックパックのスロットのハイライトが残る不具合を修正しました。[/p][/*][*][p]ゲーム内テキストの誤りや不正確な表現を修正しました。[/p][/*][/list][hr][/hr][p]ショーでの生き残りを祈っています！[/p]"
+    },
+    "ko": {
+      "title": "0.0.159 패치 노트",
+      "body": "[p]쇼에 참가하신 여러분, 반갑습니다![/p][p][b]변경 사항.[/b][/p][hr][/hr][p][b]적:[/b][/p][list][*][p]보스 바위분쇄자가 플레이어를 감지하지 못하고 비정상적으로 행동하던 문제를 수정했습니다.[/p][/*][/list][p][b]인터페이스:[/b][/p][list][*][p]이제 세션이 시작될 때 기술 창의 검색 결과 이동 버튼이 비활성화됩니다.[/p][/*][*][p]Esc 키로 창을 닫아도 배낭 슬롯의 강조 표시가 남아 있던 문제를 수정했습니다.[/p][/*][*][p]게임 내 텍스트의 오류와 부정확한 표현을 수정했습니다.[/p][/*][/list][hr][/hr][p]쇼에서 무사히 살아남으시길 바랍니다![/p]"
+    },
+    "zh-Hans": {
+      "title": "0.0.159 版本更新公告",
+      "body": "[p]各位节目参赛者，大家好！[/p][p][b]改动列表。[/b][/p][hr][/hr][p][b]敌人:[/b][/p][list][*][p]修复了首领碎岩者无法察觉玩家并出现异常行为的问题。[/p][/*][/list][p][b]界面:[/b][/p][list][*][p]会话开始时，「科技」窗口中用于切换搜索结果的按钮现在默认为禁用。[/p][/*][*][p]修复了按 Esc 关闭窗口后背包格子仍保持高亮的问题。[/p][/*][*][p]修正了游戏文本中的若干错误和不准确的表述。[/p][/*][/list][hr][/hr][p]祝各位在节目中顺利生存！[/p]"
+    },
+    "zh-Hant": {
+      "title": "0.0.159 版本更新公告",
+      "body": "[p]各位節目參賽者，大家好！[/p][p][b]變更清單。[/b][/p][hr][/hr][p][b]敵人:[/b][/p][list][*][p]修正了首領碎岩者無法察覺玩家並出現異常行為的問題。[/p][/*][/list][p][b]介面:[/b][/p][list][*][p]遊戲工作階段開始時，「科技」視窗中用來切換搜尋結果的按鈕現在預設為停用。[/p][/*][*][p]修正了按 Esc 關閉視窗後，背包欄位仍維持醒目標示的問題。[/p][/*][*][p]修正了遊戲文字中的若干錯誤及不準確的敘述。[/p][/*][/list][hr][/hr][p]祝各位在節目中順利生存！[/p]"
+    }
+  }
+}
