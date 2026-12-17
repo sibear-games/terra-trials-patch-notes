@@ -1,0 +1,324 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The official Terra Trials patch notes archive.">
+<title>Terra Trials | Patch Notes</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1419;--panel:#111f26;--ink:#e7f2f4;--muted:#a2b8bf;--line:#2c4b55;--cyan:#6de8ec;--orange:#ffc079}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#16323b 0,transparent 58%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;min-height:100vh}
+.shell{max-width:1180px;padding:clamp(20px,5vw,62px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(24px,4vw,48px)}
+.brand{font-size:.77rem;letter-spacing:.2em;color:var(--cyan);font-weight:750;text-transform:uppercase}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.13;letter-spacing:-.03em}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2}
+label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:4px}
+select,button,.steam{font:inherit;color:var(--ink);background:#14262e;border:1px solid var(--line);border-radius:8px;padding:.52rem .85rem}
+button{cursor:pointer}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+main.layout{display:grid;grid-template-columns:9rem minmax(0,1fr);align-items:start;gap:clamp(15px,3vw,32px)}
+aside{position:sticky;top:16px}
+aside h2{color:var(--muted);font-size:.84rem;margin:0 0 .65rem}
+nav ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+nav a{display:block;border:1px solid var(--line);border-radius:8px;text-align:center;padding:.5rem .72rem;background:var(--panel);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav a:hover,.steam:hover,button:hover{border-color:var(--cyan)}
+nav a[aria-current="page"]{color:var(--orange);border-color:var(--orange);background:#25241f}
+article{min-width:0;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--cyan);border-radius:12px;padding:clamp(18px,4vw,42px)}
+.note-head{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-bottom:1.4rem}
+time{display:block;font-size:.86rem;color:var(--muted);margin-top:.35rem}
+.steam{display:inline-flex;align-items:center;color:var(--cyan);font-size:.86rem;text-decoration:none}
+#note{max-width:78ch;overflow-wrap:anywhere}
+#note p,#note ul{margin:.8rem 0}
+#note li p{margin:.26rem 0}
+#note ul{padding-inline-start:1.4rem}
+#note hr{border:0;height:1px;margin:1.3rem 0;background:linear-gradient(90deg,transparent,var(--cyan) 20% 80%,transparent);opacity:.7}
+#status{color:var(--muted);margin:.3rem 0}
+#fallback{font-size:.86rem;color:var(--orange);margin-bottom:.8rem}
+#retry{margin-top:.55rem}
+[hidden]{display:none!important}
+.skip{position:absolute;left:1rem;top:.5rem;padding:.5rem;background:var(--panel);transform:translateY(-150%)}
+.skip:focus{transform:none}
+@media(max-width:620px){main.layout{grid-template-columns:minmax(0,1fr)}aside{position:static}nav ol{grid-template-columns:repeat(auto-fill,minmax(5.2rem,1fr))}}
+@media(max-width:420px){header{align-items:flex-start;flex-direction:column;gap:13px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#patch" id="skip">Skip to patch notes</a>
+<div class="shell">
+<header>
+  <div><p class="brand">Terra Trials</p><h1 id="archive-title">Patch notes archive</h1></div>
+  <div><label for="language" id="language-label">Language</label><select id="language">
+    <option value="en" lang="en">English</option>
+    <option value="ru" lang="ru">Русский</option>
+    <option value="fr" lang="fr">Français</option>
+    <option value="de" lang="de">Deutsch</option>
+    <option value="es-ES" lang="es-ES">Español</option>
+    <option value="it" lang="it">Italiano</option>
+    <option value="pt-PT" lang="pt-PT">Português (Portugal)</option>
+    <option value="pl" lang="pl">Polski</option>
+    <option value="tr" lang="tr">Türkçe</option>
+    <option value="ja" lang="ja">日本語</option>
+    <option value="ko" lang="ko">한국어</option>
+    <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+    <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+  </select></div>
+</header>
+<main class="layout">
+  <aside><h2 id="versions-label">Versions</h2><nav aria-labelledby="versions-label"><ol id="versions"></ol></nav></aside>
+  <article id="patch" tabindex="-1">
+    <div id="note-head" class="note-head" hidden>
+      <div><h2 id="note-title"></h2><time id="published"></time></div>
+      <a id="steam" class="steam" hidden>Open in Steam ↗</a>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <button id="retry" hidden type="button">Try again</button>
+    <p id="fallback" hidden>English version shown.</p>
+    <div id="note"></div>
+    <noscript>Enable JavaScript to read the archive. / Включите JavaScript для просмотра архива.</noscript>
+  </article>
+</main>
+</div>
+<template id="patch-files">
+{% for file in site.static_files %}
+  {% assign prefix = file.path | slice: 0, 15 %}
+  {% if prefix == "/patches/patch-" and file.extname == ".json" %}
+    <span data-path="{{ file.path | remove_first: '/' | escape }}"></span>
+  {% endif %}
+{% endfor %}
+</template>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const language = $("language"), list = $("versions"), status = $("status"), content = $("note");
+const retry = $("retry"), archiveHead = $("note-head"), steam = $("steam");
+const strings = {
+  en:["Patch notes archive","Language","Versions","Loading…","Could not load the patch notes.","Try again","Open in Steam ↗","English version shown.","Skip to patch notes"],
+  ru:["Архив патчноутов","Язык","Версии","Загрузка…","Не удалось загрузить патчноуты.","Попробовать снова","Открыть в Steam ↗","Показана английская версия.","К тексту патчноута"],
+  fr:["Archives des notes de mise à jour","Langue","Versions","Chargement…","Impossible de charger les notes.","Réessayer","Ouvrir sur Steam ↗","Version anglaise affichée.","Aller aux notes"],
+  de:["Patchnotes-Archiv","Sprache","Versionen","Wird geladen…","Die Patchnotes konnten nicht geladen werden.","Erneut versuchen","In Steam öffnen ↗","Englische Version wird angezeigt.","Zu den Patchnotes"],
+  "es-ES":["Archivo de notas del parche","Idioma","Versiones","Cargando…","No se pudieron cargar las notas.","Reintentar","Abrir en Steam ↗","Se muestra la versión en inglés.","Ir a las notas"],
+  it:["Archivio delle note della patch","Lingua","Versioni","Caricamento…","Impossibile caricare le note.","Riprova","Apri su Steam ↗","È visualizzata la versione inglese.","Vai alle note"],
+  "pt-PT":["Arquivo de notas da atualização","Idioma","Versões","A carregar…","Não foi possível carregar as notas.","Tentar novamente","Abrir no Steam ↗","A mostrar a versão inglesa.","Ir para as notas"],
+  pl:["Archiwum list zmian","Język","Wersje","Ładowanie…","Nie udało się wczytać listy zmian.","Spróbuj ponownie","Otwórz na Steamie ↗","Wyświetlana jest wersja angielska.","Przejdź do listy zmian"],
+  tr:["Yama notları arşivi","Dil","Sürümler","Yükleniyor…","Yama notları yüklenemedi.","Tekrar dene","Steam'de aç ↗","İngilizce sürüm gösteriliyor.","Yama notlarına git"],
+  ja:["パッチノート アーカイブ","言語","バージョン","読み込み中…","パッチノートを読み込めませんでした。","再試行","Steamで開く ↗","英語版を表示しています。","パッチノートへ移動"],
+  ko:["패치 노트 보관함","언어","버전","불러오는 중…","패치 노트를 불러오지 못했습니다.","다시 시도","Steam에서 열기 ↗","영어 버전을 표시합니다.","패치 노트로 이동"],
+  "zh-Hans":["版本更新公告存档","语言","版本","正在加载…","无法加载版本更新公告。","重试","在 Steam 中打开 ↗","当前显示英文版本。","跳转到版本更新公告"],
+  "zh-Hant":["版本更新公告封存","語言","版本","正在載入…","無法載入版本更新公告。","重試","在 Steam 中開啟 ↗","目前顯示英文版本。","跳至版本更新公告"]
+};
+const pathPattern = /^patches\/patch-([0-9]+(?:\.[0-9]+){1,3})(?:-r([0-9]+))?\.json$/;
+const byVersion = new Map(), cache = new Map();
+const params = new URLSearchParams(location.search);
+const requestedVersion = params.get("version");
+let entries = [], current, generation = 0, mode = "loading";
+const collator = new Intl.Collator("en", {numeric:true});
+
+function resolveLanguage(value) {
+  const clean = (value || "").toLowerCase();
+  const exact = Object.keys(strings).find(key => key.toLowerCase() === clean);
+  if (exact) return exact;
+  const base = clean.split("-")[0];
+  if (base === "zh") return /-tw|-hk|-mo/.test(clean) ? "zh-Hant" : "zh-Hans";
+  if (base === "pt") return clean === "pt-br" ? "en" : "pt-PT";
+  if (base === "es") return "es-ES";
+  return Object.prototype.hasOwnProperty.call(strings, base) ? base : "en";
+}
+language.value = resolveLanguage(params.get("lang") || navigator.language);
+
+for (const node of $("patch-files").content.querySelectorAll("[data-path]")) {
+  const path = node.dataset.path;
+  const match = pathPattern.exec(path);
+  if (!match) continue;
+  const version = match[1], revision = Number(match[2] || 0);
+  if (!byVersion.has(version) || byVersion.get(version).revision < revision)
+    byVersion.set(version, {version, revision, path});
+}
+
+function pageUrl(version) {
+  const url = new URL(location.href);
+  if (version) url.searchParams.set("version", version);
+  else url.searchParams.delete("version");
+  url.searchParams.set("lang", language.value);
+  return url;
+}
+
+function updateChrome() {
+  const copy = strings[language.value];
+  document.documentElement.lang = language.value;
+  document.title = "Terra Trials | " + copy[0];
+  ["archive-title","language-label","versions-label"].forEach((id,index) => { $(id).textContent = copy[index]; });
+  status.textContent = mode === "error" ? copy[4] : mode === "loading" ? copy[3] : "";
+  status.hidden = mode === "ready";
+  retry.hidden = mode !== "error";
+  retry.textContent = copy[5];
+  steam.textContent = copy[6];
+  $("fallback").textContent = copy[7];
+  $("skip").textContent = copy[8];
+}
+
+async function fetchJSON(path) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(new URL(path, location.href), {signal:controller.signal, mode:"same-origin", redirect:"error"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return await response.json();
+  } finally { clearTimeout(timeout); }
+}
+
+async function loadEntries() {
+  // The game index gives publication order for recent releases. All older files come
+  // from Jekyll's static-file listing, never from that capped index.
+  let recent = [];
+  try {
+    const index = await fetchJSON("index.json");
+    if (index.schemaVersion === 1 && Array.isArray(index.entries))
+      recent = index.entries.filter(entry => entry && typeof entry.version === "string" &&
+        typeof entry.path === "string" && pathPattern.exec(entry.path)?.[1] === entry.version &&
+        Number.isFinite(Date.parse(entry.publishedAt))).sort((a,b) => Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+  } catch { /* The full archive still works if only the game index is unavailable. */ }
+  const recentOrder = new Map();
+  for (const entry of recent) {
+    if (!recentOrder.has(entry.version)) recentOrder.set(entry.version, recentOrder.size);
+    byVersion.set(entry.version, {version:entry.version, path:entry.path, revision:Number(pathPattern.exec(entry.path)[2] || 0)});
+  }
+  entries = [...byVersion.values()].sort((a,b) => {
+    const byPublication = (recentOrder.get(a.version) ?? Infinity) - (recentOrder.get(b.version) ?? Infinity);
+    return byPublication || collator.compare(b.version, a.version);
+  });
+  const first = byVersion.get(requestedVersion) || entries[0];
+  if (!first) { mode = "error"; updateChrome(); return; }
+  await select(first);
+}
+
+function drawVersions() {
+  const focused = document.activeElement?.dataset?.version;
+  const fragment = document.createDocumentFragment();
+  for (const entry of entries) {
+    const li = document.createElement("li"), link = document.createElement("a");
+    link.textContent = entry.version;
+    link.href = pageUrl(entry.version).href;
+    link.dataset.version = entry.version;
+    if (entry === current) link.setAttribute("aria-current","page");
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      select(entry, true);
+    });
+    li.append(link); fragment.append(li);
+  }
+  list.replaceChildren(fragment);
+  if (focused) [...list.querySelectorAll("a")].find(a => a.dataset.version === focused)?.focus();
+}
+
+const elements = {p:"p", hr:"hr", list:"ul", "*":"li", b:"strong", i:"em"};
+const allowed = {"root":["p","hr","list"], p:["b","i"], list:["*"], "*":["p","b","i"], b:["i","b"], i:["i","b"], hr:[]};
+function renderMarkup(value) {
+  if (typeof value !== "string" || !value.trim() || value.length > 100000) throw Error("Invalid patch text");
+  const fragment = document.createDocumentFragment();
+  const stack = [{tag:"root", node:fragment}];
+  const tags = /\[(\/?)(p|hr|list|\*|b|i)\]/g;
+  let cursor = 0;
+  function text(part) {
+    const parent = stack[stack.length-1];
+    if (["p","*","b","i"].includes(parent.tag)) parent.node.append(document.createTextNode(part));
+    else if (part.trim()) throw Error("Invalid patch structure");
+  }
+  for (const token of value.matchAll(tags)) {
+    text(value.slice(cursor, token.index)); cursor = token.index + token[0].length;
+    const parent = stack[stack.length-1], tag = token[2];
+    if (token[1]) {
+      if (parent.tag !== tag) throw Error("Unbalanced patch markup");
+      stack.pop();
+    } else {
+      if (!allowed[parent.tag].includes(tag) || stack.length > 12) throw Error("Invalid patch structure");
+      const element = document.createElement(elements[tag]);
+      parent.node.append(element); stack.push({tag,node:element});
+    }
+  }
+  text(value.slice(cursor));
+  if (stack.length !== 1 || !fragment.textContent.trim()) throw Error("Empty or unbalanced patch markup");
+  return fragment;
+}
+
+function localize(note) {
+  for (const key of new Set([language.value, "en"])) {
+    const translation = note.localizations[key];
+    if (!translation || typeof translation.title !== "string" || !translation.title.trim()) continue;
+    try { return {key,title:translation.title,body:renderMarkup(translation.body)}; }
+    catch { /* Try the complete English version instead. */ }
+  }
+  throw Error("No readable translation");
+}
+function steamLink(value) {
+  try {
+    const url = new URL(value);
+    if (url.origin === "https://store.steampowered.com" && !url.username && !url.password &&
+        /^\/news\/app\/(3510640|5572190)\/view\/[0-9]+\/?$/.test(url.pathname))
+      return url.origin + url.pathname;
+  } catch {}
+  return null;
+}
+async function select(entry, push = false) {
+  current = entry;
+  if (push) history.pushState(null, "", pageUrl(entry.version));
+  drawVersions();
+  const token = ++generation;
+  mode = "loading"; updateChrome();
+  archiveHead.hidden = true; $("fallback").hidden = true; content.replaceChildren();
+  $("patch").setAttribute("aria-busy","true");
+  try {
+    let patch = cache.get(entry.path);
+    if (!patch) patch = await fetchJSON(entry.path);
+    if (patch?.schemaVersion !== 1 || patch.version !== entry.version || !patch.localizations ||
+        !Number.isFinite(Date.parse(patch.publishedAt))) throw Error("Unexpected patch file");
+    if (token !== generation) return;
+    const translation = localize(patch);
+    cache.set(entry.path, patch);
+    $("note-title").textContent = translation.title;
+    $("note-title").lang = content.lang = translation.key;
+    $("published").dateTime = patch.publishedAt;
+    $("published").textContent = new Intl.DateTimeFormat(language.value,{dateStyle:"medium",timeZone:"UTC"})
+      .format(new Date(patch.publishedAt));
+    const link = steamLink(patch.steamUrl);
+    steam.hidden = !link;
+    if (link) steam.href = link; else steam.removeAttribute("href");
+    $("fallback").hidden = translation.key === language.value;
+    content.replaceChildren(translation.body);
+    archiveHead.hidden = false;
+    mode = "ready";
+  } catch {
+    if (token !== generation) return;
+    cache.delete(entry.path);
+    mode = "error";
+  } finally {
+    if (token === generation) {
+      $("patch").setAttribute("aria-busy","false");
+      updateChrome();
+    }
+  }
+}
+
+language.addEventListener("change", () => {
+  history.replaceState(null, "", pageUrl(current?.version));
+  if (current) select(current); else updateChrome();
+});
+retry.addEventListener("click", () => current ? select(current) : loadEntries());
+window.addEventListener("popstate", () => {
+  const query = new URLSearchParams(location.search);
+  language.value = resolveLanguage(query.get("lang") || navigator.language);
+  const target = byVersion.get(query.get("version")) || entries[0];
+  if (target) select(target); else updateChrome();
+});
+updateChrome();
+loadEntries();
+</script>
+</body>
+</html>
