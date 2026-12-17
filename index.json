@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "version": "0.0.159",
+      "publishedAt": "2026-12-16T10:21:35Z",
+      "path": "patches/patch-0.0.159.json"
+    },
+    {
+      "version": "0.0.157",
+      "publishedAt": "2026-12-15T07:41:06Z",
+      "path": "patches/patch-0.0.157.json"
+    }
+  ]
+}
